@@ -1,3 +1,9 @@
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1219,6 +1225,26 @@ body.hacker .identity-bars{width:78px;height:13px;background:repeating-linear-gr
 body.hacker .identity-inner h1{font-size:clamp(2rem,7vw,5.5rem);letter-spacing:-.04em;margin:0 0 12px;overflow-wrap:anywhere}
 body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clamp(.85rem,1.7vw,1.2rem)}
 @media(prefers-reduced-motion:reduce){body.hacker .identity-network{display:none}}
+
+/* Uniform monitor viewports: preserve image proportions and align frames. */
+.floating-display{box-sizing:border-box;min-width:0}
+.floating-display img,.floating-display .placeholder{width:100%;height:auto;aspect-ratio:16/9;box-sizing:border-box;object-fit:contain;object-position:center;min-height:0}
+.floating-display img[hidden],.floating-display .placeholder[hidden]{display:none}
+
+.certifications{grid-template-columns:repeat(2,minmax(0,1fr))}
+.certifications .cert{display:flex;flex-direction:column;min-width:0}
+.certifications .cert h3{min-height:3em;display:flex;align-items:flex-start}
+.certifications .cert .floating-display{width:min(100%,300px);flex:none;margin:14px auto 18px}
+.certifications .cert .cert-status{align-self:flex-start;margin-top:auto}
+.award-image .floating-display img{height:auto;aspect-ratio:16/9;object-fit:contain}
+@media(max-width:650px){.certifications{grid-template-columns:1fr}.certifications .cert h3{min-height:0}}
+
+/* Hover-only image magnifier: fixed overlay preserves monitor alignment. */
+.hover-image-preview{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,.65);padding:24px;box-sizing:border-box}
+.hover-image-preview[hidden]{display:none}
+.hover-image-preview img{display:block;width:auto;height:auto;max-width:90vw;max-height:85vh;object-fit:contain;border:2px solid #548e76;border-radius:5px;background:#080e0a;box-shadow:0 0 28px #00e85c33;animation:hoverPreviewIn .16s ease-out}
+@keyframes hoverPreviewIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hover-image-preview img{animation:none}}
 </style>
 </head>
 
@@ -1307,7 +1333,7 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
             <h1>Erick <span>Ortiz</span></h1>
 
             <p class="hero-subtitle">
-                Aspiring Network Engineer | Army National Guard 25U | CIS Student | Network+ | AZ-900
+                Army National Guard 25U | CIS Student | Network+ | AZ-900
             </p>
                 <div class="identity-footer" aria-hidden="true"><span>OCL // PUBLIC INTERFACE</span><span class="identity-bars"></span></div>
                 </div></div>
@@ -2007,5 +2033,9 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
 </script>
 
 <script>document.querySelectorAll('img[data-cert-src]').forEach(function(img){img.addEventListener('load',function(){img.hidden=false;img.previousElementSibling.hidden=true;});img.addEventListener('error',function(){img.hidden=true;img.previousElementSibling.hidden=false;});img.src=img.dataset.certSrc;});</script>
-</body>
+<script>(()=>{const mq=matchMedia('(hover: hover) and (pointer: fine)');const overlay=document.createElement('div');overlay.className='hover-image-preview';overlay.hidden=true;overlay.setAttribute('aria-hidden','true');const preview=document.createElement('img');preview.alt='';overlay.append(preview);document.body.append(overlay);let active=null;function close(){active=null;overlay.hidden=true;preview.removeAttribute('src');}document.querySelectorAll('.floating-display img').forEach(img=>{img.addEventListener('mouseenter',()=>{if(!mq.matches||img.hidden||!img.complete||!img.naturalWidth)return;active=img;preview.src=img.currentSrc||img.src;overlay.hidden=false;});img.addEventListener('mouseleave',()=>{if(active===img)close();});img.addEventListener('click',close);});window.addEventListener('scroll',close,{passive:true});window.addEventListener('blur',close);window.addEventListener('resize',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});mq.addEventListener('change',close);})();</script></body>
 </html>
+
+
+
+
