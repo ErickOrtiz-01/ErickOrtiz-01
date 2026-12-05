@@ -1245,6 +1245,27 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
 .hover-image-preview img{display:block;width:auto;height:auto;max-width:90vw;max-height:85vh;object-fit:contain;border:2px solid #548e76;border-radius:5px;background:#080e0a;box-shadow:0 0 28px #00e85c33;animation:hoverPreviewIn .16s ease-out}
 @keyframes hoverPreviewIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.hover-image-preview img{animation:none}}
+
+.hover-image-preview,.hover-image-preview *{pointer-events:none!important}.hover-image-preview:not([hidden]){display:grid!important}.hover-image-preview[hidden]{display:none!important}.hover-image-preview img{width:90vw!important;height:85vh!important;max-width:90vw!important;max-height:85vh!important;object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* IRIS exclusive project identity */
+body.hacker .card.iris-project{background:linear-gradient(135deg,#f0d69a,#82602e 35%,#c9a35d 70%,#67502c);}
+body.hacker .card.iris-project::after{background:radial-gradient(ellipse at 20% 12%,#214b32 0,transparent 48%),linear-gradient(145deg,#102219,#030705 75%);}
+body.hacker .card.iris-project:hover{background:#f2d18a;}
+body.hacker .iris-project h3{color:#efd49c;}
+body.hacker .iris-project p{color:#c3d0c5;}
+body.hacker .iris-project .circuit-id{color:#d4b477;}
+body.hacker .iris-project .tag{background:#102219;border-color:#79613b;color:#e0c58e;}
+body.hacker .iris-project .project-link{color:#e9c77e;}
+.iris-project .project-icon.iris-core{width:76px;height:76px;border-radius:50%;background:#06120b;border:1px solid #a98b4f;color:#dfc185;box-shadow:0 0 18px #b99b4930;}
+.iris-core svg{width:70px;height:70px;display:block;}
+.iris-core .iris-orbit{transform-origin:50px 50px;animation:irisCardOrbit 18s linear infinite;}
+@keyframes irisCardOrbit{to{transform:rotate(360deg)}}
+body:not(.hacker) .card.iris-project{border:1px solid #b99b60;background:#fffdf7;}
+body:not(.hacker) .iris-project h3,body:not(.hacker) .iris-project .project-link{color:#72521e;}
+body:not(.hacker) .iris-project .tag{background:#edf3ed;color:#284b35;border-color:#c9b88e;}
+body:not(.hacker) .iris-core .iris-orbit{animation:none;}
+@media(prefers-reduced-motion:reduce){.iris-core .iris-orbit{animation:none;}}
 </style>
 </head>
 
@@ -1490,6 +1511,22 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
             </div>
 
            
+            <!-- PROJECT IRIS -->
+            <div class="card project iris-project"><span class="circuit-id" aria-hidden="true">NODE.08 // ARCHIVED</span>
+                <div class="project-icon iris-core" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#07140c" stroke="#a98b4f"/><circle class="iris-orbit" cx="50" cy="50" r="38" fill="none" stroke="#dfc185" stroke-width="3" stroke-dasharray="28 12 5 15"/><circle cx="50" cy="50" r="29" fill="#102219" stroke="#376d4b" stroke-width="5" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="20" fill="#195b3d" stroke="#c9a35d"/><circle cx="50" cy="50" r="10" fill="#030705" stroke="#dfc185" stroke-width="2"/><circle cx="47" cy="47" r="3" fill="#e6d6b3"/></svg></div>
+                <h3>Project IRIS — Personal AI Assistant</h3>
+                <p>Developed a bilingual AI voice assistant using a self-hosted Home Assistant environment, speech recognition, AI services, and smart home automation. Archived after evaluating performance, privacy, and operating costs.</p>
+                <div class="tags">
+                    <span class="tag">Home Assistant</span>
+                    <span class="tag">OpenAI API</span>
+                    <span class="tag">VMware</span>
+                    <span class="tag">Piper TTS</span>
+                    <span class="tag">YAML</span>
+                    <span class="tag">Automation</span>
+                </div>
+                <a href="projects/iris.html" class="project-link">View Archived Project →</a>
+            </div>
+
            <!-- PROJECT 2 (add back when ready) -->
 
             <div class="card project"><span class="circuit-id" aria-hidden="true">NODE.06 // CONNECTED</span>
@@ -1962,7 +1999,7 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
         about: "Computer Information Systems student and Army National Guard signal specialist building hands-on IT experience.",
         skills: "Identity & Windows Administration: Active Directory Domain Services (AD DS), Windows Server 2022, Windows 11, Group Policy (GPO), RSAT / ADUC, Organizational Units & Security Groups, Delegated Permissions / RBAC, Password Resets & Account Unlocks; Networking & Infrastructure: TCP/IP & IPv4 Subnetting, DNS & DHCP, Cisco Managed Switches, Cisco Wireless Access Points, OPNsense Firewall, Network Troubleshooting, Cat5e Cabling & Cable Management, PuTTY / Serial Console; Virtualization & Cloud: Proxmox VE, VMware Workstation Pro, Hyper-V, VirtIO Drivers, Virtual Machine Deployment, Microsoft Azure Fundamentals; IT Support & Diagnostics: Tier 1 / Tier 2 Support, Hardware & Software Troubleshooting, Remote Desktop (RDP), Command Prompt / Network Utilities; Scripting & Development: PowerShell, C++, Python, HTML / CSS / JavaScript, GitHub Pages",
         certs: "CompTIA Network+ (Aug 2026), Microsoft Azure Fundamentals AZ-900 (Sep 2026)",
-        projects: "active-directory-lab: Windows Server domain (corp.ortizLabs.com), DNS, OUs, Group Policy",
+        projects: "active-directory-lab: Windows Server, DNS, OUs, Group Policy; physical-home-lab: OPNsense, switching, wireless; IRIS: bilingual AI assistant (archived)",
         experience: "Signal Operations Support Specialist, Arkansas Army National Guard (Oct 2023 - present)",
         awards: "Army Achievement Medal (2026) — recognized for technical expertise and Tier 1 / Tier 2 IT support operations.",
         education: "A.S. Computer Information Systems, Arkansas State University-Beebe — expected May 2027",
@@ -2033,7 +2070,7 @@ body.hacker .identity-inner .hero-subtitle{color:#9cc9e8;margin:0;font-size:clam
 </script>
 
 <script>document.querySelectorAll('img[data-cert-src]').forEach(function(img){img.addEventListener('load',function(){img.hidden=false;img.previousElementSibling.hidden=true;});img.addEventListener('error',function(){img.hidden=true;img.previousElementSibling.hidden=false;});img.src=img.dataset.certSrc;});</script>
-<script>(()=>{const mq=matchMedia('(hover: hover) and (pointer: fine)');const overlay=document.createElement('div');overlay.className='hover-image-preview';overlay.hidden=true;overlay.setAttribute('aria-hidden','true');const preview=document.createElement('img');preview.alt='';overlay.append(preview);document.body.append(overlay);let active=null;function close(){active=null;overlay.hidden=true;preview.removeAttribute('src');}document.querySelectorAll('.floating-display img').forEach(img=>{img.addEventListener('mouseenter',()=>{if(!mq.matches||img.hidden||!img.complete||!img.naturalWidth)return;active=img;preview.src=img.currentSrc||img.src;overlay.hidden=false;});img.addEventListener('mouseleave',()=>{if(active===img)close();});img.addEventListener('click',close);});window.addEventListener('scroll',close,{passive:true});window.addEventListener('blur',close);window.addEventListener('resize',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});mq.addEventListener('change',close);})();</script></body>
+<script>(()=>{const overlay=document.createElement('div');overlay.className='hover-image-preview';overlay.hidden=true;overlay.setAttribute('aria-hidden','true');const preview=document.createElement('img');preview.alt='';overlay.append(preview);document.body.append(overlay);let active=null;function close(){active=null;overlay.hidden=true;}function open(img){if(img.hidden||!img.naturalWidth)return;if(active===img)return;active=img;preview.src=img.currentSrc||img.src;overlay.hidden=false;}document.querySelectorAll('.floating-display').forEach(monitor=>{const img=monitor.querySelector('img');if(!img)return;monitor.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')open(img);});monitor.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')open(img);});monitor.addEventListener('pointerleave',()=>{if(active===img)close();});monitor.addEventListener('click',close);});window.addEventListener('blur',close);window.addEventListener('scroll',close,{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();</script></body>
 </html>
 
 
